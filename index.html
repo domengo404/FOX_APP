@@ -1,0 +1,131 @@
+here<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FOX APP</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0; padding:0; box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+body{
+  background:#050b14; color:#fff; height:100vh;
+  display:flex; justify-content:center; align-items:center;
+}
+.page{
+  display:none; width:100%; max-width:360px; text-align:center;
+}
+.page.active{display:block;}
+.logo{width:180px; margin:30px auto;}
+input{
+  width:100%; padding:14px; margin:10px 0;
+  border-radius:12px; border:none;
+  background:rgba(255,255,255,0.08);
+  color:#fff; font-size:16px;
+}
+button{
+  width:100%; padding:14px; margin-top:20px;
+  border:none; border-radius:30px;
+  background:linear-gradient(180deg,#3db2ff,#0077ff);
+  color:#fff; font-size:18px;
+}
+
+/* CIRCLE */
+.circle{
+  width:220px; height:220px; border-radius:50%;
+  margin:40px auto 20px;
+  display:flex; justify-content:center; align-items:center;
+  font-size:36px; font-weight:bold;
+  background:#050b14;
+  box-shadow:0 0 25px #00bfff, 0 0 60px #00bfff;
+}
+.rotate{animation:spin 2s linear infinite;}
+@keyframes spin{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+.row{display:flex; gap:15px;}
+.row button{flex:1; font-size:16px;}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="page active" id="loginPage">
+  <img src="https://i.ibb.co/C3rbGjVr/file-00000000edec71f8a2ae5693f8a9359a.png" class="logo">
+
+  <input id="username" placeholder="Username (10 digits)" inputmode="numeric">
+  <input id="password" type="password" placeholder="Password">
+
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- MAIN PAGE -->
+<div class="page" id="mainPage">
+  <img src="https://i.ibb.co/C3rbGjVr/file-00000000edec71f8a2ae5693f8a9359a.png" class="logo">
+
+  <div class="circle" id="circle">
+    <span id="value">0.00x</span>
+  </div>
+
+  <div class="row">
+    <button onclick="start()">▲ Start</button>
+    <button onclick="exitApp()">▲ Exit</button>
+  </div>
+</div>
+
+<script>
+const FIXED_PASSWORD = "FOX301";
+let started = false;
+
+function login(){
+  const user = document.getElementById("username").value.trim();
+  const pass = document.getElementById("password").value.trim();
+
+  // Username must be exactly 10 digits
+  const tenDigits = /^\d{10}$/;
+
+  if(!tenDigits.test(user)){
+    alert("Username must be exactly 10 digits");
+    return;
+  }
+
+  if(pass !== FIXED_PASSWORD){
+    alert("Wrong password");
+    return;
+  }
+
+  document.getElementById("loginPage").classList.remove("active");
+  document.getElementById("mainPage").classList.add("active");
+}
+
+function start(){
+  if(started) return;
+  started = true;
+
+  const circle = document.getElementById("circle");
+  const value = document.getElementById("value");
+
+  value.innerText = "...";
+  circle.classList.add("rotate");
+
+  setTimeout(()=>{
+    const result = (Math.random()*9 + 1).toFixed(2);
+    value.innerText = result + "x";
+    circle.classList.remove("rotate");
+    started = false;
+  }, 2000);
+}
+
+function exitApp(){
+  started = false;
+  document.getElementById("value").innerText = "0.00x";
+  document.getElementById("circle").classList.remove("rotate");
+}
+</script>
+
+</body>
+</html>
